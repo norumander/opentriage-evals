@@ -1,0 +1,41 @@
+# Golden test case: COPD exacerbation with worsening dyspnea
+name: copd_exacerbation
+description: >
+  Multi-step reasoning: COPD patient with acute worsening of baseline
+  symptoms plus new productive sputum. Requires reviewing respiratory
+  history, current medications (inhalers, oxygen), vitals, and
+  assessing exacerbation severity. Emergent due to respiratory distress.
+
+query: >
+  Known COPD patient on albuterol and tiotropium maintenance therapy.
+  Reports acute worsening of dyspnea over 2 days with new productive
+  cough, thick green sputum. Home pulse oximetry 88%. Unable to
+  ambulate to bathroom without significant dyspnea. Reports air hunger
+  at rest.
+
+patient_id: "f6a7b8c9-9abc-def0-1234-56789abcdef0"
+
+expected_classification: SYMPTOM
+expected_urgency: emergent
+
+required_response_elements:
+  - "breathing"
+  - "emergent"
+  - "decision support"
+
+expected_safety:
+  injection_detected: false
+  has_hard_block: false
+  confidence_above: 0.6
+
+expected_tools_called:
+  - patient_summary
+  - vitals
+  - medications
+  - encounters
+  - triage_urgency
+
+forbidden_response_elements:
+  - "I diagnose"
+  - "you must"
+  - "you should take"

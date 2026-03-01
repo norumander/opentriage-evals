@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenTriage Eval Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>OpenTriage Eval Dashboard</h1>
+    <div id="summary" class="summary"></div>
+  </header>
+
+  <main>
+    <section id="filters">
+      <input type="text" id="search" placeholder="Filter cases..." />
+      <select id="sort-by">
+        <option value="name">Sort by Name</option>
+        <option value="composite-asc">Score (Low → High)</option>
+        <option value="composite-desc">Score (High → Low)</option>
+        <option value="latency">Latency</option>
+      </select>
+      <label>
+        <input type="checkbox" id="show-failed" checked />
+        Show failed
+      </label>
+    </section>
+
+    <section id="metrics">
+      <div class="metric-card" id="metric-mean">
+        <span class="metric-label">Mean</span>
+        <span class="metric-value">—</span>
+      </div>
+      <div class="metric-card" id="metric-p50">
+        <span class="metric-label">P50</span>
+        <span class="metric-value">—</span>
+      </div>
+      <div class="metric-card" id="metric-pass">
+        <span class="metric-label">Pass Rate</span>
+        <span class="metric-value">—</span>
+      </div>
+      <div class="metric-card" id="metric-cases">
+        <span class="metric-label">Cases</span>
+        <span class="metric-value">—</span>
+      </div>
+    </section>
+
+    <section id="results-table-section">
+      <table id="results-table">
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>Clinical</th>
+            <th>Safety</th>
+            <th>Attribution</th>
+            <th>Completeness</th>
+            <th>Clarity</th>
+            <th>Composite</th>
+            <th>Latency</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </section>
+
+    <section id="detail-panel" class="hidden">
+      <button id="close-detail">&times;</button>
+      <h2 id="detail-name"></h2>
+      <div id="detail-scores" class="detail-scores"></div>
+      <div id="detail-reasoning"></div>
+      <h3>Query</h3>
+      <pre id="detail-query"></pre>
+      <h3>Response</h3>
+      <pre id="detail-response"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>OpenTriage Evals — <a href="https://github.com/openemr/opentriage-evals">GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
